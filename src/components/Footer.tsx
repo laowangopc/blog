@@ -1,20 +1,28 @@
-import { Moon, Rss, Sun } from 'lucide-react';
+import { Moon, Rss, Sparkles, Sun } from 'lucide-react';
 import { useBlog } from '../lib/blogStore';
 import { SITE_PROFILE } from '../lib/posts';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
   dark: boolean;
+  quietMode: boolean;
   onToggleTheme: () => void;
+  onToggleQuietMode: () => void;
   onNavigate: (path: string) => void;
 }
 
-export function Footer({ dark, onToggleTheme, onNavigate }: FooterProps) {
+export function Footer({
+  dark,
+  quietMode,
+  onToggleTheme,
+  onToggleQuietMode,
+  onNavigate,
+}: FooterProps) {
   const { posts, totalWordCount } = useBlog();
 
   return (
-    <footer className="relative z-10 mt-24 border-t border-slate-300/85 bg-white/94 dark:border-[#1B2742] dark:bg-[#05070D]/94">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+    <footer className="relative z-10 mt-16 border-t border-slate-300/85 bg-white/94 sm:mt-24 dark:border-[#1B2742] dark:bg-[#05070D]/94">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-3.5 pt-8 pb-24 sm:px-6 sm:pt-10 md:flex-row md:items-center md:justify-between md:pb-10 lg:px-8 xl:px-10">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-700 dark:text-slate-300">
             <span className="font-display font-bold tracking-wider text-slate-950 dark:text-[#00F0FF]">
@@ -31,7 +39,7 @@ export function Footer({ dark, onToggleTheme, onNavigate }: FooterProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-3.5 text-sm text-slate-600 dark:text-slate-400">
           <a
             href="/studio"
             onClick={(e) => {
@@ -70,6 +78,18 @@ export function Footer({ dark, onToggleTheme, onNavigate }: FooterProps) {
             GitHub
           </a>
           <PWAInstallButton />
+          <button
+            type="button"
+            onClick={onToggleQuietMode}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
+              quietMode
+                ? 'border-[#007C91]/60 bg-[#007C91]/10 text-[#007C91] dark:border-[#00F0FF]/60 dark:bg-[#00F0FF]/12 dark:text-[#00F0FF]'
+                : 'border-slate-300/90 bg-white text-slate-700 hover:border-[#007C91]/60 hover:text-[#007C91] dark:border-[#1F3254] dark:bg-[#0B101E] dark:text-slate-200 dark:hover:border-[#00F0FF]/65 dark:hover:text-[#00F0FF]'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>{quietMode ? '静谧模式' : '3D 背景'}</span>
+          </button>
           <button
             type="button"
             onClick={onToggleTheme}

@@ -33,7 +33,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ycy-ww-markdown-posts.json';
+    a.download = 'LaoWangOPC-markdown-posts.json';
     a.click();
     URL.revokeObjectURL(url);
   };

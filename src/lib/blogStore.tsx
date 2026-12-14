@@ -89,7 +89,7 @@ interface BlogContextValue {
   isBookmarked: (slug: string) => boolean;
 }
 
-const LOCAL_BOOKMARKS_KEY = 'ycy-ww-local-bookmarks-v1';
+const LOCAL_BOOKMARKS_KEY = 'laowangopc-local-bookmarks-v1';
 
 const BlogContext = createContext<BlogContextValue | null>(null);
 
@@ -267,7 +267,7 @@ export function BlogProvider({ children }: { children: ReactNode }) {
         MAX_CATEGORIES,
       );
       const tags = input.tags.slice(0, MAX_TAGS);
-      const authorName = (user.displayName || 'ycy-ww').slice(0, MAX_AUTHOR_NAME_LEN);
+      const authorName = (user.displayName || 'LaoWangOPC').slice(0, MAX_AUTHOR_NAME_LEN);
       const docRef = doc(db, 'posts', slug);
       const path = `posts/${slug}`;
 

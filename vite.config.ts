@@ -18,10 +18,10 @@ export default defineConfig({
       ],
       manifest: {
         id: '/',
-        name: 'ycy-ww 赛博技术博客',
-        short_name: 'ycy-ww',
+        name: 'LaoWangOPC 赛博技术博客',
+        short_name: 'LaoWangOPC',
         description:
-          'Personal technical blog by ycy-ww covering Alibaba Cloud ECS, frontend engineering, Java, networking, and marketing notes.',
+          'Personal technical blog by LaoWangOPC covering Alibaba Cloud ECS, frontend engineering, Java, networking, and marketing notes.',
         theme_color: '#05070D',
         background_color: '#05070D',
         display: 'standalone',

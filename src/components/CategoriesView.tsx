@@ -52,16 +52,22 @@ export function CategoriesView({
         </div>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-2 lg:col-span-4">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div
+          role="tablist"
+          aria-label="选择专栏"
+          className="flex items-center gap-2 overflow-x-auto pb-1 lg:col-span-3 lg:flex-col lg:items-stretch lg:overflow-visible lg:pb-0"
+        >
           {categories.map((cat) => {
             const isActive = cat.name === activeGroup?.name;
             return (
               <button
                 key={cat.name}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setSelected(cat.name)}
-                className={`flex w-full items-center justify-between px-4 py-3.5 text-left transition-all ${
+                className={`flex shrink-0 items-center justify-between gap-2.5 px-3.5 py-2.5 text-left transition-all whitespace-nowrap lg:w-full lg:px-4 lg:py-3.5 ${
                   isActive
                     ? 'cyber-chamfer bg-[#090D16] text-white dark:bg-[#00F0FF] dark:text-[#05070D]'
                     : 'rounded-lg border border-slate-300/85 bg-white/85 text-slate-700 hover:border-[#007C91]/60 hover:text-[#007C91] dark:border-[#1B2742] dark:bg-[#0B101E]/80 dark:text-slate-300 dark:hover:border-[#00F0FF]/60 dark:hover:text-[#00F0FF]'
@@ -84,7 +90,7 @@ export function CategoriesView({
           })}
         </div>
 
-        <div className="space-y-4 lg:col-span-8">
+        <div className="space-y-4 lg:col-span-9">
           {activeGroup && (
             <>
               <div className="flex items-baseline justify-between pb-1">
@@ -96,16 +102,16 @@ export function CategoriesView({
                 </span>
               </div>
 
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                 {activeGroup.posts.map((post) => (
                   <SpotlightCard
                     key={post.slug}
                     onClick={() => onOpenPost(post.slug)}
-                    className="group cursor-pointer p-5"
+                    className="group flex cursor-pointer flex-col justify-between p-4 sm:p-5"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="min-w-0 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                           <span className="font-mono tabular-nums">
                             {formatDate(post.date)}
                           </span>
@@ -114,7 +120,7 @@ export function CategoriesView({
                             约 {post.readingMinutes} 分钟阅读
                           </span>
                         </div>
-                        <h3 className="font-display text-lg font-bold text-slate-950 transition-colors group-hover:text-[#007C91] dark:text-slate-50 dark:group-hover:text-[#00F0FF]">
+                        <h3 className="font-display text-base font-bold text-slate-950 transition-colors group-hover:text-[#007C91] sm:text-lg dark:text-slate-50 dark:group-hover:text-[#00F0FF]">
                           {post.title}
                         </h3>
                         <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-400">

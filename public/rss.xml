@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>ycy-ww Blog</title>
+    <title>LaoWangOPC Blog</title>
     <link>https://blog.weizhihub.cn/</link>
     <atom:link href="https://blog.weizhihub.cn/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Personal technical blog by ycy-ww covering Alibaba Cloud ECS, frontend engineering, Java, computer networking, and growth notes.</description>
+    <description>Personal technical blog by LaoWangOPC covering Alibaba Cloud ECS, frontend engineering, Java, computer networking, and growth notes.</description>
     <language>zh-CN</language>
     <lastBuildDate>Tue, 03 Mar 2020 16:51:58 GMT</lastBuildDate>
     <item>

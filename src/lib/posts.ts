@@ -33,14 +33,14 @@ export const TOTAL_WORD_COUNT = ALL_POSTS.reduce(
 );
 
 export const SITE_PROFILE = {
-  brand: 'ycy-ww',
+  brand: 'LaoWangOPC',
   subtitle: 'Fighting for myself!',
   tagline: "CS'fun · 技术笔记与产品思考",
-  bio: '记录云计算 ECS、前端工程、Java 开发、计算机网络与商业增长思考的个人知识库。全部 41 篇文章已从旧版 Hexo 编译产物反推还原为可编辑 Markdown 源码。',
+  bio: '记录云计算 ECS 架构、前端工程化、Java 后端、计算机网络与商业增长思考的个人技术知识库，持续沉淀实战笔记与独立思考。',
   avatar: '/images/avatar.gif',
-  github: 'https://github.com/ycy-ww',
-  email: 'mailto:ycywwlove@gmail.com',
-  emailLabel: 'ycywwlove@gmail.com',
+  github: 'https://github.com/laowangopc',
+  email: 'mailto:ycylvww@gmail.com',
+  emailLabel: 'ycylvww@gmail.com',
   weibo: 'https://weibo.com/6575206909',
   wechatQr: '/images/wechat_channel.png',
   wechatPay: '/images/wechatpay.png',

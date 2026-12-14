@@ -32,6 +32,7 @@ import {
   db,
   handleFirestoreError,
 } from '../lib/firebase';
+import { useToast } from './ToastProvider';
 
 interface CommentItem {
   id: string;
@@ -49,6 +50,7 @@ interface PostEngagementProps {
 
 export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
   const { user, isAdmin, signInWithGoogle, toggleBookmark, isBookmarked } = useBlog();
+  const { showToast } = useToast();
   const [likeCount, setLikeCount] = useState(0);
   const [liked, setLiked] = useState(false);
   const [likeBusy, setLikeBusy] = useState(false);
@@ -118,6 +120,7 @@ export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
   const handleToggleLike = async () => {
     if (!user || !user.emailVerified) {
       setFeedback('请先使用 Google 账号登录后点赞。');
+      showToast('请先登录 Google 账号后点赞', 'info');
       return;
     }
     if (likeBusy) return;
@@ -133,6 +136,7 @@ export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
         await deleteDoc(likeRef);
         setLiked(false);
         setLikeCount((c) => Math.max(0, c - 1));
+        showToast('已取消点赞', 'info');
       } else {
         await setDoc(likeRef, {
           postSlug: post.slug,
@@ -141,6 +145,7 @@ export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
         });
         setLiked(true);
         setLikeCount((c) => c + 1);
+        showToast('感谢点赞支持', 'accent');
       }
     } catch (error) {
       handleFirestoreError(
@@ -150,6 +155,17 @@ export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
       );
     } finally {
       setLikeBusy(false);
+    }
+  };
+
+  const handleToggleBookmark = async () => {
+    const pct = Math.max(0, Math.min(100, Math.round(readingProgress * 100)));
+    const wasBookmarked = bookmarked;
+    await toggleBookmark(post, pct);
+    if (wasBookmarked) {
+      showToast('已移出阅读书签', 'info');
+    } else {
+      showToast(`已收藏书签（记录进度 ${pct}%）`, 'success');
     }
   };
 
@@ -179,6 +195,7 @@ export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
         createdAt: serverTimestamp(),
       });
       setCommentBody('');
+      showToast('评论已发布', 'success');
       await loadEngagement();
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, path);
@@ -192,6 +209,7 @@ export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
     try {
       await deleteDoc(doc(db, 'post_comments', commentId));
       setComments((prev) => prev.filter((c) => c.id !== commentId));
+      showToast('评论已删除', 'info');
     } catch (error) {
       handleFirestoreError(error, OperationType.DELETE, path);
     }
@@ -222,7 +240,7 @@ export function PostEngagement({ post, readingProgress }: PostEngagementProps) {
 
           <button
             type="button"
-            onClick={() => void toggleBookmark(post, readingProgress * 100)}
+            onClick={() => void handleToggleBookmark()}
             className={`inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
               bookmarked
                 ? 'border-[#007C91]/60 bg-[#007C91]/12 text-[#007C91] dark:border-[#00F0FF]/65 dark:bg-[#00F0FF]/12 dark:text-[#00F0FF]'

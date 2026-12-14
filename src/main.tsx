@@ -14,6 +14,7 @@ import '@fontsource/jetbrains-mono/600.css';
 import './index.css';
 import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ToastProvider } from './components/ToastProvider';
 import { BlogProvider } from './lib/blogStore';
 
 if (typeof window !== 'undefined') {
@@ -23,9 +24,11 @@ if (typeof window !== 'undefined') {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <BlogProvider>
-        <App />
-      </BlogProvider>
+      <ToastProvider>
+        <BlogProvider>
+          <App />
+        </BlogProvider>
+      </ToastProvider>
     </ErrorBoundary>
   </StrictMode>,
 );

@@ -5,9 +5,9 @@ const ROOT = process.cwd();
 const POSTS_DIR = path.join(ROOT, 'content', 'posts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SITE_URL = 'https://blog.weizhihub.cn';
-const SITE_TITLE = 'ycy-ww Blog';
+const SITE_TITLE = 'LaoWangOPC Blog';
 const SITE_DESC =
-  'Personal technical blog by ycy-ww covering Alibaba Cloud ECS, frontend engineering, Java, computer networking, and growth notes.';
+  'Personal technical blog by LaoWangOPC covering Alibaba Cloud ECS, frontend engineering, Java, computer networking, and growth notes.';
 
 function escapeXml(str) {
   return String(str)

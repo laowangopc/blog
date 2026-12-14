@@ -7,10 +7,10 @@ export interface SeoRoutePayload {
   tag?: string;
 }
 
-const SITE_NAME = 'ycy-ww Blog';
+const SITE_NAME = 'LaoWangOPC Blog';
 const CANONICAL_ORIGIN = 'https://blog.weizhihub.cn';
 const DEFAULT_DESC =
-  'Personal technical blog by ycy-ww covering Alibaba Cloud ECS, frontend engineering, Java, computer networking, and growth notes.';
+  'Personal technical blog by LaoWangOPC covering Alibaba Cloud ECS, frontend engineering, Java, computer networking, and growth notes.';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -69,7 +69,7 @@ export function applySeoMetadata({ section, post, category, tag }: SeoRoutePaylo
     description = '云端 Markdown 写作、文章管理与跨设备阅读书签同步中心。';
   } else if (section === 'about') {
     title = `关于 · ${SITE_NAME}`;
-    description = '关于 ycy-ww 个人技术博客的源码恢复说明、架构演进与联系方式。';
+    description = '关于 LaoWangOPC 个人技术博客的源码恢复说明、架构演进与联系方式。';
   }
 
   document.title = title;
@@ -94,11 +94,11 @@ export function applySeoMetadata({ section, post, category, tag }: SeoRoutePaylo
       dateModified: post.updated || post.date,
       author: {
         '@type': 'Person',
-        name: 'ycy-ww',
+        name: 'LaoWangOPC',
       },
       publisher: {
         '@type': 'Person',
-        name: 'ycy-ww',
+        name: 'LaoWangOPC',
       },
       mainEntityOfPage: canonicalUrl,
       keywords: [...post.categories, ...post.tags].join(', '),
@@ -114,7 +114,7 @@ export function applySeoMetadata({ section, post, category, tag }: SeoRoutePaylo
       inLanguage: 'zh-CN',
       author: {
         '@type': 'Person',
-        name: 'ycy-ww',
+        name: 'LaoWangOPC',
       },
     });
   }

@@ -38,8 +38,9 @@ function normalizeImageSrc(rawSrc) {
     return `/images/${backslashMatch[1]}`;
   }
   // GitHub Pages prefixed local image
-  if (decoded.startsWith('/ycy-ww.github.io/images/')) {
-    return decoded.slice('/ycy-ww.github.io'.length);
+  const ghPagesImg = decoded.match(/^\/[a-z0-9-]+\.github\.io(\/images\/.*)$/i);
+  if (ghPagesImg) {
+    return ghPagesImg[1];
   }
   if (decoded.startsWith('images/')) {
     return `/${decoded}`;

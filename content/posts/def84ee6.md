@@ -49,7 +49,3 @@ package.json
 -   [hexo-pagination](https://github.com/hexojs/hexo-pagination)：生成分页资料
 
 **发布插件：** 略
-
----
-
-**_首页：_** [wwyyqblog.work](https://wwyyqblog.work)

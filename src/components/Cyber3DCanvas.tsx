@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 interface Cyber3DCanvasProps {
   dark: boolean;
+  quietMode?: boolean;
 }
 
 interface ShardSeed {
@@ -17,7 +18,7 @@ interface ShardSeed {
   scaleZ: number;
 }
 
-export function Cyber3DCanvas({ dark }: Cyber3DCanvasProps) {
+export function Cyber3DCanvas({ dark, quietMode = false }: Cyber3DCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const darkRef = useRef(dark);
   const themeApplierRef = useRef<((isDark: boolean) => void) | null>(null);
@@ -28,6 +29,7 @@ export function Cyber3DCanvas({ dark }: Cyber3DCanvasProps) {
   }, [dark]);
 
   useEffect(() => {
+    if (quietMode) return;
     const container = mountRef.current;
     if (!container) return;
 
@@ -253,11 +255,21 @@ export function Cyber3DCanvas({ dark }: Cyber3DCanvasProps) {
       applyTheme(darkRef.current);
 
       const pointer = { targetX: 0, targetY: 0, x: 0, y: 0 };
+      const scrollState = { target: 0, current: 0 };
       const onPointerMove = (e: PointerEvent) => {
         pointer.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
         pointer.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
       };
+      const onScroll = () => {
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight,
+        );
+        scrollState.target = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      };
+      onScroll();
       window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
 
       const onResize = () => {
         if (!renderer) return;
@@ -287,14 +299,18 @@ export function Cyber3DCanvas({ dark }: Cyber3DCanvasProps) {
         elapsed += dt;
         pointer.x += (pointer.targetX - pointer.x) * Math.min(1, dt * 2.5);
         pointer.y += (pointer.targetY - pointer.y) * Math.min(1, dt * 2.5);
+        scrollState.current +=
+          (scrollState.target - scrollState.current) * Math.min(1, dt * 3);
 
         camera.position.x = pointer.x * 0.7;
-        camera.position.y = 1.5 - pointer.y * 0.35;
-        camera.lookAt(0, 0.1, -6);
+        camera.position.y = 1.5 - pointer.y * 0.35 - scrollState.current * 0.9;
+        camera.position.z = 13.5 - scrollState.current * 1.4;
+        camera.lookAt(0, 0.1 - scrollState.current * 0.45, -6);
 
         const baseY = window.innerWidth < 768 ? -1.8 : 0.6;
-        monolithGroup.position.y = baseY + Math.sin(elapsed * 0.75) * 0.22;
-        coreMesh.rotation.y = elapsed * 0.28;
+        monolithGroup.position.y =
+          baseY + Math.sin(elapsed * 0.75) * 0.22 - scrollState.current * 0.65;
+        coreMesh.rotation.y = elapsed * 0.28 + scrollState.current * 0.8;
         coreMesh.rotation.x = Math.sin(elapsed * 0.4) * 0.2;
         cageLines.rotation.y = -elapsed * 0.18;
         cageLines.rotation.z = elapsed * 0.1;
@@ -383,6 +399,7 @@ export function Cyber3DCanvas({ dark }: Cyber3DCanvasProps) {
         window.cancelAnimationFrame(rafId);
         window.clearTimeout(timerId);
         window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', onResize);
 
         coreGeo.dispose();
@@ -409,11 +426,14 @@ export function Cyber3DCanvas({ dark }: Cyber3DCanvasProps) {
     } catch {
       return undefined;
     }
-  }, []);
+  }, [quietMode]);
+
+  if (quietMode) return null;
 
   return (
     <div
       ref={mountRef}
+      data-testid="cyber-3d-canvas"
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 opacity-40 dark:opacity-50"
     />

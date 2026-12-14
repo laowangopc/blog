@@ -1,4 +1,4 @@
-# ycy-ww Blog (Recovered Source & Modern Frontend)
+# LaoWangOPC Blog (Recovered Source & Modern Frontend)
 
 本仓库已将原 **Hexo 4.2.0 + NexT 7.7.1** 编译产物反推还原为可编辑源码，并使用现代前端技术栈完成重构。
 

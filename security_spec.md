@@ -1,4 +1,4 @@
-# Firestore Security Specification (`ycy-ww` Dynamic Blog)
+# Firestore Security Specification (`LaoWangOPC` Dynamic Blog)
 
 ## 1. Data Invariants
 1. **Default Deny**: All unspecified paths under `/databases/{database}/documents` are denied for read and write.

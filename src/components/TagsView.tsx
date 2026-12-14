@@ -74,12 +74,12 @@ export function TagsView({ initialTag, onOpenPost }: TagsViewProps) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
             {activeTag.posts.map((post) => (
               <SpotlightCard
                 key={post.slug}
                 onClick={() => onOpenPost(post.slug)}
-                className="group cursor-pointer p-5"
+                className="group cursor-pointer p-4 sm:p-5"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-2">

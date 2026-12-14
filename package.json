@@ -1,9 +1,9 @@
 {
-  "name": "ycy-ww-blog",
+  "name": "laowangopc-blog",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ycy-ww personal technical blog rebuilt with React, Vite, TypeScript, Tailwind CSS, and recovered Markdown source posts",
+  "description": "LaoWangOPC personal technical blog rebuilt with React, Vite, TypeScript, Tailwind CSS, and recovered Markdown source posts",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "tsc --noEmit && vite build",

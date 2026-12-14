@@ -5,25 +5,29 @@ import { applySeoMetadata } from './lib/seo';
 import { AboutView } from './components/AboutView';
 import { ArchivesView } from './components/ArchivesView';
 import { ArticleView } from './components/ArticleView';
+import { BackToTopButton } from './components/BackToTopButton';
 import { CategoriesView } from './components/CategoriesView';
 import { Cyber3DCanvas } from './components/Cyber3DCanvas';
 import { EditorView } from './components/EditorView';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar, type NavSection } from './components/Navbar';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { SearchModal } from './components/SearchModal';
 import { TagsView } from './components/TagsView';
+import { useToast } from './components/ToastProvider';
 
 interface RouteState {
   section: NavSection;
   slug?: string;
   category?: string;
   tag?: string;
+  resume?: boolean;
 }
 
 function parseLocation(): RouteState {
-  const rawPath = window.location.pathname.replace(/^\/ycy-ww\.github\.io/, '') || '/';
+  const rawPath = window.location.pathname.replace(/^\/[a-z0-9-]+\.github\.io/i, '') || '/';
   const params = new URLSearchParams(window.location.search);
 
   if (rawPath === '/studio' || rawPath.startsWith('/studio/')) {
@@ -36,7 +40,11 @@ function parseLocation(): RouteState {
 
   const postSlug = normalizeLegacyPostSlug(window.location.pathname);
   if (postSlug) {
-    return { section: 'post', slug: postSlug };
+    return {
+      section: 'post',
+      slug: postSlug,
+      resume: params.get('resume') === '1',
+    };
   }
 
   if (rawPath === '/archives' || rawPath.startsWith('/archives/')) {
@@ -81,29 +89,48 @@ function parseLocation(): RouteState {
 
 export default function App() {
   const { postBySlug } = useBlog();
+  const { showToast } = useToast();
   const [route, setRoute] = useState<RouteState>(() => parseLocation());
   const [searchOpen, setSearchOpen] = useState(false);
   const [dark, setDark] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('ycy-ww-cyber-theme') !== 'light';
+      return localStorage.getItem('laowangopc-cyber-theme') !== 'light';
     } catch {
       return true;
+    }
+  });
+  const [quietMode, setQuietMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('laowangopc-quiet-mode') === '1';
+    } catch {
+      return false;
     }
   });
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
     try {
-      localStorage.setItem('ycy-ww-cyber-theme', dark ? 'dark' : 'light');
+      localStorage.setItem('laowangopc-cyber-theme', dark ? 'dark' : 'light');
     } catch {
       // ignore storage errors
     }
   }, [dark]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('laowangopc-quiet-mode', quietMode ? '1' : '0');
+    } catch {
+      // ignore storage errors
+    }
+  }, [quietMode]);
+
   const navigate = useCallback((targetPath: string) => {
     window.history.pushState(null, '', targetPath);
-    setRoute(parseLocation());
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const nextRoute = parseLocation();
+    setRoute(nextRoute);
+    if (!nextRoute.resume) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }, []);
 
   useEffect(() => {
@@ -134,31 +161,60 @@ export default function App() {
     });
   }, [route.section, route.category, route.tag, currentPost]);
 
-  const toggleTheme = useCallback(() => setDark((prev) => !prev), []);
+  const toggleTheme = useCallback(() => {
+    const next = !dark;
+    setDark(next);
+    showToast(next ? '已切换至赛博暗夜主题' : '已切换至银翼白昼主题', 'accent');
+  }, [dark, showToast]);
+
+  const toggleQuietMode = useCallback(() => {
+    const next = !quietMode;
+    setQuietMode(next);
+    showToast(
+      next ? '已开启静谧模式（3D 背景已暂停节能）' : '已恢复 3D 赛博空间背景',
+      'info',
+    );
+  }, [quietMode, showToast]);
+
+  const routeKey = `${route.section}-${route.slug || ''}-${route.category || ''}-${route.tag || ''}`;
 
   return (
-    <div className="cyber-canvas relative min-h-screen overflow-x-clip bg-[#EEF2F7] text-slate-900 transition-colors duration-200 dark:bg-[#05070D] dark:text-slate-100">
-      <Cyber3DCanvas dark={dark} />
+    <div
+      data-quiet-mode={quietMode ? 'true' : 'false'}
+      className="cyber-canvas relative min-h-screen overflow-x-clip bg-[#EEF2F7] text-slate-900 transition-colors duration-200 dark:bg-[#05070D] dark:text-slate-100"
+    >
+      <Cyber3DCanvas dark={dark} quietMode={quietMode} />
 
       <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar
           activeSection={route.section}
+          dark={dark}
+          quietMode={quietMode}
+          onToggleTheme={toggleTheme}
+          onToggleQuietMode={toggleQuietMode}
           onNavigate={navigate}
           onOpenSearch={() => setSearchOpen(true)}
         />
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 pb-8 sm:px-6 lg:px-8">
+        <main
+          key={routeKey}
+          className="cyber-page-enter mx-auto w-full max-w-[1440px] flex-1 px-3.5 pt-6 pb-8 sm:px-6 sm:pt-9 lg:px-8 xl:px-10"
+        >
           {route.section === 'home' && (
             <HomeView
               dark={dark}
-              onToggleTheme={toggleTheme}
-              onOpenPost={(slug) => navigate(`/post/${slug}`)}
+              onOpenPost={(slug, opts) =>
+                navigate(opts?.resume ? `/post/${slug}?resume=1` : `/post/${slug}`)
+              }
               onNavigate={navigate}
             />
           )}
 
           {route.section === 'archives' && (
-            <ArchivesView onOpenPost={(slug) => navigate(`/post/${slug}`)} />
+            <ArchivesView
+              dark={dark}
+              onOpenPost={(slug) => navigate(`/post/${slug}`)}
+            />
           )}
 
           {route.section === 'categories' && (
@@ -191,6 +247,8 @@ export default function App() {
             (currentPost ? (
               <ArticleView
                 post={currentPost}
+                dark={dark}
+                resumeOnLoad={Boolean(route.resume)}
                 onNavigate={navigate}
                 onSelectCategory={(cat) =>
                   navigate(`/categories?category=${encodeURIComponent(cat)}`)
@@ -218,14 +276,27 @@ export default function App() {
             ))}
         </main>
 
-        <Footer dark={dark} onToggleTheme={toggleTheme} onNavigate={navigate} />
+        <Footer
+          dark={dark}
+          quietMode={quietMode}
+          onToggleTheme={toggleTheme}
+          onToggleQuietMode={toggleQuietMode}
+          onNavigate={navigate}
+        />
       </div>
 
+      <MobileBottomNav activeSection={route.section} onNavigate={navigate} />
+      <BackToTopButton />
       <OfflineIndicator />
 
       <SearchModal
         open={searchOpen}
+        dark={dark}
+        quietMode={quietMode}
         onClose={() => setSearchOpen(false)}
+        onToggleTheme={toggleTheme}
+        onToggleQuietMode={toggleQuietMode}
+        onNavigate={navigate}
         onSelectPost={(slug) => navigate(`/post/${slug}`)}
         onSelectCategory={(cat) =>
           navigate(`/categories?category=${encodeURIComponent(cat)}`)

@@ -1,3 +1,5 @@
+import { extractCoverFromMarkdown, isSafeImageUrl } from './enhancements';
+
 export interface TocItem {
   id: string;
   text: string;
@@ -17,6 +19,7 @@ export interface BlogPost {
   wordCount: number;
   readingMinutes: number;
   toc: TocItem[];
+  coverImage?: string;
   source?: 'static' | 'cloud';
   published?: boolean;
 }
@@ -174,13 +177,19 @@ export function createPostFromFields(input: {
   categories: string[];
   tags: string[];
   content: string;
+  coverImage?: string;
   source?: 'static' | 'cloud';
   published?: boolean;
 }): BlogPost {
   const categories = input.categories.length > 0 ? input.categories : ['未分类'];
-  const wordCount = countWords(input.content);
+  const extracted = extractCoverFromMarkdown(input.content);
+  const coverImage =
+    (input.coverImage && isSafeImageUrl(input.coverImage) ? input.coverImage.trim() : undefined) ||
+    extracted.coverImage;
+  const body = extracted.body;
+  const wordCount = countWords(body);
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 360));
-  const toc = extractToc(input.content);
+  const toc = extractToc(body);
   const rawMarkdown = buildMarkdownWithFrontmatter({
     title: input.title,
     slug: input.slug,
@@ -198,12 +207,13 @@ export function createPostFromFields(input: {
     updated: input.updated,
     categories,
     tags: input.tags,
-    excerpt: buildExcerpt(input.content),
-    content: input.content,
+    excerpt: buildExcerpt(body),
+    content: body,
     rawMarkdown,
     wordCount,
     readingMinutes,
     toc,
+    coverImage,
     source: input.source ?? 'cloud',
     published: input.published ?? true,
   };
@@ -254,11 +264,18 @@ export function parseMarkdownPost(rawMarkdown: string, fallbackSlug: string): Bl
   const categories = parseJsonStringArray(fields.get('categories') || '[]');
   const tags = parseJsonStringArray(fields.get('tags') || '[]');
 
-  const excerpt = parseJsonString(fields.get('excerpt') || '') || buildExcerpt(content);
+  const frontmatterCover = parseJsonString(fields.get('cover') || fields.get('coverImage') || '');
+  const extracted = extractCoverFromMarkdown(content);
+  const coverImage =
+    (frontmatterCover && isSafeImageUrl(frontmatterCover) ? frontmatterCover : undefined) ||
+    extracted.coverImage;
+  const body = extracted.body;
 
-  const wordCount = countWords(content);
+  const excerpt = parseJsonString(fields.get('excerpt') || '') || buildExcerpt(body);
+
+  const wordCount = countWords(body);
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 360));
-  const toc = extractToc(content);
+  const toc = extractToc(body);
 
   return {
     slug,
@@ -268,11 +285,12 @@ export function parseMarkdownPost(rawMarkdown: string, fallbackSlug: string): Bl
     categories: categories.length > 0 ? categories : ['未分类'],
     tags,
     excerpt,
-    content,
+    content: body,
     rawMarkdown: normalizedRaw,
     wordCount,
     readingMinutes,
     toc,
+    coverImage,
     source: 'static',
     published: true,
   };
@@ -390,7 +408,7 @@ export function normalizeLegacyPostSlug(pathname: string): string | null {
   } catch {
     clean = pathname;
   }
-  clean = clean.replace(/^\/ycy-ww\.github\.io/, '');
+  clean = clean.replace(/^\/[a-z0-9-]+\.github\.io/i, '');
   const postMatch = clean.match(/^\/post\/([^/]+?)(?:\/)?$/);
   if (postMatch) return postMatch[1];
   const archiveMatch = clean.match(/^\/archives\/([^/]+?)\.html$/);
