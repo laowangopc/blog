@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "BlogPostDoc": {
+      "title": "BlogPostDoc",
+      "description": "Online-authored or edited Markdown blog article published by the blog administrator.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "URL slug and document identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Article title."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000,
+          "description": "Markdown body content."
+        },
+        "categories": {
+          "type": "array",
+          "description": "List of 1 to 5 category names."
+        },
+        "tags": {
+          "type": "array",
+          "description": "List of up to 10 tag names."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public display name of the author."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the article is publicly visible."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last modification."
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "content",
+        "categories",
+        "tags",
+        "authorId",
+        "authorName",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommentDoc": {
+      "title": "CommentDoc",
+      "description": "Public reader comment attached to a blog article slug.",
+      "type": "object",
+      "properties": {
+        "postSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target article slug."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the commenter."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public display name of the commenter."
+        },
+        "authorPhoto": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional public avatar URL."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "description": "Plain-text comment body."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        }
+      },
+      "required": [
+        "postSlug",
+        "authorId",
+        "authorName",
+        "authorPhoto",
+        "body",
+        "createdAt"
+      ]
+    },
+    "LikeDoc": {
+      "title": "LikeDoc",
+      "description": "Deterministic per-user article like keyed by postSlug__userId.",
+      "type": "object",
+      "properties": {
+        "postSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target article slug."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the user who liked the post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the like was recorded."
+        }
+      },
+      "required": ["postSlug", "userId", "createdAt"]
+    },
+    "BookmarkDoc": {
+      "title": "BookmarkDoc",
+      "description": "Private per-user synced reading bookmark and scroll progress.",
+      "type": "object",
+      "properties": {
+        "postSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Bookmarked article slug."
+        },
+        "postTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Bookmarked article title snapshot."
+        },
+        "progress": {
+          "type": "number",
+          "description": "Reading progress percentage between 0 and 100."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the bookmark owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "postSlug",
+        "postTitle",
+        "progress",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminDoc": {
+      "title": "AdminDoc",
+      "description": "Server-managed admin allowlist marker document.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Admin role marker."
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/posts/{slug}": {
+      "schema": { "$ref": "#/entities/BlogPostDoc" },
+      "description": "Online-authored and edited Markdown blog posts."
+    },
+    "/post_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommentDoc" },
+      "description": "Reader comments linked to articles by postSlug."
+    },
+    "/post_likes/{likeId}": {
+      "schema": { "$ref": "#/entities/LikeDoc" },
+      "description": "Per-user article likes keyed as {postSlug}__{uid}."
+    },
+    "/user_bookmarks/{userId}/items/{postSlug}": {
+      "schema": { "$ref": "#/entities/BookmarkDoc" },
+      "description": "Private per-user reading bookmarks and progress."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminDoc" },
+      "description": "Trusted admin allowlist (never writable from clients)."
+    }
+  }
+}
