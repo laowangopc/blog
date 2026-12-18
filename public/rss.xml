@@ -6,7 +6,423 @@
     <atom:link href="https://blog.weizhihub.cn/rss.xml" rel="self" type="application/rss+xml" />
     <description>Personal technical blog by LaoWangOPC covering Alibaba Cloud ECS, frontend engineering, Java, computer networking, and growth notes.</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 03 Mar 2020 16:51:58 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 22 Jan 2021 07:43:41 GMT</lastBuildDate>
+    <item>
+      <title>语音交互</title>
+      <link>https://blog.weizhihub.cn/post/note-32195eac</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-32195eac</guid>
+      <pubDate>Fri, 22 Jan 2021 07:43:41 GMT</pubDate>
+      <description>语音识别（Automatic Speech Recognition）：简称ASR，是将声音转化成文字的过程，相当于耳朵。 自然语言处理（Natural Language Processing）：简称NLP，是理解和处理文本的过程，相当于大脑。 语音合成（Text To Speech）：简称TTS，是把文本转化成语音的过程，相当于嘴巴。 01 语音识别（ASR</description>
+      <category>&quot;产品与运营&quot;</category>
+    </item>
+    <item>
+      <title>传蚂蚁集团大数据将收归央行（兼论蚂蚁事件本质）</title>
+      <link>https://blog.weizhihub.cn/post/note-45cb4eda</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-45cb4eda</guid>
+      <pubDate>Fri, 15 Jan 2021 08:02:57 GMT</pubDate>
+      <description>传蚂蚁集团大数据将收归央行（兼论蚂蚁事件本质） 华尔街日报独家，中国监管机构正试图让蚂蚁集团分享消费者信贷数据，将数据输入由中国央行运营的全国信用报告系统，或者与一家实际上由中国央行控制的信用评级公司分享。监管机构认为蚂蚁集团通过支付宝获取了大量个人数据，拥有相对于小银行甚至大银行的不公平竞争优势，分享将会打破蚂蚁对数据的垄断。 壹、蚂蚁集团的价值，在于其垄</description>
+      <category>&quot;金融与投资&quot;</category>
+    </item>
+    <item>
+      <title>试用期总结</title>
+      <link>https://blog.weizhihub.cn/post/note-186b4976</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-186b4976</guid>
+      <pubDate>Sat, 09 Jan 2021 07:46:16 GMT</pubDate>
+      <description>试用期总结 冰箱：B，冷冻：D，冷藏：C 冰吧：LC，酒柜：JC 空调： 整体式C（国外） 分体式F 挂壁式 落地式 额定制冷量：26（1匹） 紧急措施— 过渡措施— 根治措施 42工贸— 八大区 产品原理概述： 产品种类：热水器、洗涤、冰箱、冷柜、空调、洗衣机、厨电 制冷原理： 洗涤原理： 生产专业概述： 生产系统：投入、变换、产出、管理、供应商、用户 精</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>深度历练总结</title>
+      <link>https://blog.weizhihub.cn/post/note-1e2c83d0</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-1e2c83d0</guid>
+      <pubDate>Sat, 09 Jan 2021 05:57:46 GMT</pubDate>
+      <description>运营成本优化：仓储费、运费、部门费用管控 牟建利：运营成本优化 价格：一个最小包装0.7 上下架、过站发运、网点返工贸旧件，工贸/事业部发运、新件配送、 工厂自制件（园区— 工贸），工贸返厂旧件 组织运营费用：房屋租赁费、办公费、通讯费、交通费、差旅费、宴请费、运输费用、人工成本、快捷通手续费 过站：箱码结算、旧件：数量、里程：单价 重量，装箱数量 筛选：选</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>Another me</title>
+      <link>https://blog.weizhihub.cn/post/another-me</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/another-me</guid>
+      <pubDate>Wed, 06 Jan 2021 06:49:35 GMT</pubDate>
+      <description>Front matter： 我常常问自己，自己的目标感也没有很强，对很物质的事情也不喜，但是又不甘普通，会经常拿优秀的人警戒自己。那么我到底是不是为了自己而活还是被逼着跑。先说一个例子，如果两个人分摊一块肉，我先选，我绝对不会拿走一整块。我的想法就是一整块肉我一个人消化不了我也不愿和别人这样对抗的竞争，何况自己不一定有占据一整块肉的资格。这个财富放大再多倍对</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>finance</title>
+      <link>https://blog.weizhihub.cn/post/finance</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/finance</guid>
+      <pubDate>Wed, 06 Jan 2021 05:11:14 GMT</pubDate>
+      <description>换手率： 换手率在1%——2.5%（不包括初上市的股票）。70%的股票的换手率基本在3%以下，3%就成为一种分界。换手率在3%——7%之间时，该股进入相对活跃状态。7%——10%之间时，则为强势股的出现，股价处于高度活跃当中。（广为市场关注）10%——15%，大庄密切操作。超过15%换手率，持续多日的话，此股也许成为最大黑马 公积金： 公司公积金是公司净资产</description>
+      <category>&quot;金融与投资&quot;</category>
+    </item>
+    <item>
+      <title>庄股</title>
+      <link>https://blog.weizhihub.cn/post/note-255de49a</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-255de49a</guid>
+      <pubDate>Tue, 05 Jan 2021 09:16:09 GMT</pubDate>
+      <description>庄股 中潜股份 天山生物 吸筹 洗盘：不断洗盘震荡 拉升：择机拉高股价 出货：吸引散户追高获利 年末，庄股，回避 ：坐庄资金撤退 特点： 分时特点： 1. 长上影线，长下影线，跟十字星形似（上下影线非常长） 2. 走势僵硬，分时图直上直下 3. 股东人数： 股东人数少的时候，吸筹洗盘拉升 股东人数爆炸性增多：出货 强庄： 大盘跌时抗跌，涨时比大盘强劲的品种 </description>
+      <category>&quot;金融与投资&quot;</category>
+    </item>
+    <item>
+      <title>Financial market</title>
+      <link>https://blog.weizhihub.cn/post/financial-market</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/financial-market</guid>
+      <pubDate>Sat, 19 Dec 2020 08:59:57 GMT</pubDate>
+      <description>金融市场学 现代经济体系： 信用 1. 要素市场 2. 产品市场 3. 金融市场：买卖关系，借贷关系，委托代理 有形或无形的场所：供给方—金—融—资—产—需求方 运行机制：特别价格机制（利率、汇率、证券价格） 1. 交易主体：金融中介、资金需求者、资金供给者 2. 交易对象：金融资产（证券）：期限性、收益性、流动性、风险性 3. 交易机制：核心：价格机制 企</description>
+      <category>&quot;金融与投资&quot;</category>
+    </item>
+    <item>
+      <title>中台</title>
+      <link>https://blog.weizhihub.cn/post/note-b1dcd7a6</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-b1dcd7a6</guid>
+      <pubDate>Thu, 17 Dec 2020 05:18:20 GMT</pubDate>
+      <description>中台的艺术： 在有些人眼里：中台就是技术平台，像微服务开发框架、Devops平台、PaaS平台，容器云之类的，人们都叫它 “技术中台” 。 在有些人眼里：中台就是微服务业务平台，像最常见的什么用户中心，订单中心，各种微服务集散地，人们都叫它 “业务中台” 。 在有些人眼里：中台应该是组织的事情，在释放潜能：类似于企业内部资源调度中心和内部创新孵化组织，人们叫</description>
+      <category>&quot;产品与运营&quot;</category>
+    </item>
+    <item>
+      <title>伴奏制作</title>
+      <link>https://blog.weizhihub.cn/post/note-366e1e3e</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-366e1e3e</guid>
+      <pubDate>Thu, 17 Dec 2020 03:14:32 GMT</pubDate>
+      <description>目录： 扒带 K歌软件 AI分离网站 一般音频处理软件 神器Spleeter 扒带： 一些真·大佬，甚至能把一首歌的伴奏仅仅靠自己的绝对音感临摹出来 想找这类伴奏，你可以试试去国外的YouTube上以下面三种方式进行搜索： 歌曲名＋off vocal 歌曲名＋karaoke 歌曲名＋Instrumental 从K歌软件上获取伴奏 全民K歌 全民K歌里面找到找</description>
+      <category>&quot;生活与杂谈&quot;</category>
+    </item>
+    <item>
+      <title>next配置</title>
+      <link>https://blog.weizhihub.cn/post/next</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/next</guid>
+      <pubDate>Sat, 05 Dec 2020 07:28:34 GMT</pubDate>
+      <description>Next主题 Core Configuration Settings： 配置文件的合并设置 自定义文件路径 site information setting: 1. favicon 2. footer 创建日期 icon copyright 驱动 theme beian Creative Commons License scheme setting dark</description>
+      <category>&quot;前端&quot;</category>
+    </item>
+    <item>
+      <title>复盘</title>
+      <link>https://blog.weizhihub.cn/post/note-4e807356</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-4e807356</guid>
+      <pubDate>Fri, 04 Dec 2020 03:12:03 GMT</pubDate>
+      <description>指数热点 比较低位的热点股，有一定的补涨预期，产业链股 比如：汽车产业链：车联网（V2X）、汽车智能化 大主力买了啥？ 多单、空单 机构买了啥？ 外资买了啥？ K线5连阳/7阴的个股 盘面描述 周五、月底：抢先手 防止踩踏： 倒数第二个交易日抢先手 月初：月头效应 外资买入是大盘的强心针 具体分析一个庄股： 今飞凯达： 股价超过庄家的建仓成本不要买 有色周期</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>2020三季度报</title>
+      <link>https://blog.weizhihub.cn/post/haier-2020</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/haier-2020</guid>
+      <pubDate>Thu, 03 Dec 2020 09:24:34 GMT</pubDate>
+      <description>Haier 2020三季度报 重要事项： 公司主要会计报表项目、财务指标重大变动的情况及原因 ： 1. 交易性金融资产 较期初上升 561.87%，主要是 短期理财产品 增加所致； 2. 衍生金融资产 较期初上升 251.00%，主要是本期 远期外汇买卖合约 增加所致； 3. 应收账款较期初上升 51.31%，主要是收入规模增长所致； 4. 其他流动资产较期</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>人单合一</title>
+      <link>https://blog.weizhihub.cn/post/note-4ef1ee12</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-4ef1ee12</guid>
+      <pubDate>Wed, 02 Dec 2020 08:38:01 GMT</pubDate>
+      <description>人单合一 问：创新项目和团队很大程度上是孤立进行的，公司的流程和结构也没受到变革 体验云众播：用户、产品、场景、生态 用户体验==场=景==用户价值 重塑购物决策链条— 升级流量、用户黏性、互动性、转化率 1. 突围低价竞争 2. 多资源方共创共赢 3. 生态链群重塑直播体验 直播带货：人找货、货找人，内容即营销，流量即渠道（价格战） 人单合一的小微企业链群</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>690</title>
+      <link>https://blog.weizhihub.cn/post/690</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/690</guid>
+      <pubDate>Mon, 30 Nov 2020 07:53:10 GMT</pubDate>
+      <description>海尔双支柱：690+1169 海尔在网络化时代的目标从&apos;三无&apos;到&apos;三化&apos;，三无是指：企业无边界、管理无领导、供应链无尺度。 在互联网时代的零距离下，企业转型的核心是去两化：即去中心化、去中介化。</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>typora画流程图时序图甘特图</title>
+      <link>https://blog.weizhihub.cn/post/typora</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/typora</guid>
+      <pubDate>Mon, 30 Nov 2020 01:15:06 GMT</pubDate>
+      <description>mermaid graph LR A[方形] B(圆角) B C{条件a} C |a=1| D[结果1] C |a=2| E[结果2] F[横向流程图] mermaid graph TD A[方形] B(圆角) B C{条件a} C |a=1| D[结果1] C |a=2| E[结果2] F[竖向流程图] flow st= start: 开始框 op= op</description>
+      <category>&quot;前端&quot;</category>
+    </item>
+    <item>
+      <title>科目四</title>
+      <link>https://blog.weizhihub.cn/post/note-f718ffce</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-f718ffce</guid>
+      <pubDate>Wed, 17 Jun 2020 15:37:29 GMT</pubDate>
+      <description>大型客车是指核定载客人数20人以上（含20人）的载客汽车；中型客车是指核定载客人数10—19人（含19人）的载客汽车；小型客车是指核定载客人数小9人（含9人）的载客汽车；微型载客汽车是指核定载客人数8人以下（含8人）且排气量小于1升（含1升）的载客汽车。 大客车、公交车等等，关乎众人生命安全的，必须要最高级别照（A1） 酒后驾驶分两种：酒精含量达到20mg/</description>
+      <category>&quot;生活与杂谈&quot;</category>
+    </item>
+    <item>
+      <title>运营</title>
+      <link>https://blog.weizhihub.cn/post/note-17c270ca</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-17c270ca</guid>
+      <pubDate>Sun, 05 Apr 2020 10:36:55 GMT</pubDate>
+      <description>理论+实践 理论： 1. 文案技巧：大白话 2. 用户调研：调查问卷 3. 对平台的了解：算法机制 4. 社群运营技巧：服务 5. 要学习哪些软件：PS、PR、Office</description>
+      <category>&quot;产品与运营&quot;</category>
+    </item>
+    <item>
+      <title>创新者的窘境</title>
+      <link>https://blog.weizhihub.cn/post/note-7958fc2a</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-7958fc2a</guid>
+      <pubDate>Sat, 04 Apr 2020 15:03:57 GMT</pubDate>
+      <description>目录 创新者的窘境 1.1 引 言 1.2 第一部分 为什么大企业会失败 1.2.1 第1章 大企业为什么会失败？从硬盘行业获得的启示 1.2.2 第2章 价值网络和创新推动力 1.2.3 第3章 挖掘机行业的破坏性技术变革 1.2.4 第4章 回不去的低端市场 1.3 第二部分 管理破坏性技术变革 1.3.1 导言 1.3.2 第5章 把开发破坏性技术的职</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>销售篇：</title>
+      <link>https://blog.weizhihub.cn/post/note-1a6edb90</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-1a6edb90</guid>
+      <pubDate>Sat, 04 Apr 2020 14:01:36 GMT</pubDate>
+      <description>销售=心态+技术+逻辑思维+学习力 历程：一线— 管理— 培训 素养： 1. 渠道维护：细心 2. 谈判 3. 培训 keyPoint： 1. 产品和服务：痛点— 设计— 制造 2. 推销技巧 3. 心智 怎么做一个优秀的销售： 1. “要”性 2. 感恩，分享 3. 察言观色（多听少说） 4. 抗压（耐力+持久力） 如何挑选销售平台： 1. 足够大的Sal</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>互联网行业常用名词</title>
+      <link>https://blog.weizhihub.cn/post/note-0968dc0a</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-0968dc0a</guid>
+      <pubDate>Sat, 04 Apr 2020 14:01:26 GMT</pubDate>
+      <description>互联网行业常用名词 DAU : daily active user， 日活跃用户数量 MAU : 月活跃用户量 ARPU : (Average Revenue Per User)即 每用户平均收入 KPI :关键绩效指标法 MOU : 平均每户每月通话时间 (minutesof usage) OTT : “Over The Top”的缩写，是指 通过互联网向</description>
+      <category>&quot;产品与运营&quot;</category>
+    </item>
+    <item>
+      <title>创业计划书</title>
+      <link>https://blog.weizhihub.cn/post/note-ab9bd16a</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-ab9bd16a</guid>
+      <pubDate>Sat, 04 Apr 2020 13:58:24 GMT</pubDate>
+      <description>十页创业计划书 发现问题，解决问题的方案和产品—— 为什么要做（意义）—— 目标群体（细分）—— 优势（聘请）、与众不同（自己的专长）—— 市场多大（值不值得去做）、未来的趋势—— 如何赚钱（盈利模式）（选址最大靠近目标用户&amp;商圈）—— 目前市场多大（竞争对手分析）—— 亮点+特色（差异化）—— 财务分析（1年需要多少？干什么？）—— 团队（团队的优秀） 商</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>题型</title>
+      <link>https://blog.weizhihub.cn/post/note-51b02e22</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-51b02e22</guid>
+      <pubDate>Wed, 01 Apr 2020 08:00:16 GMT</pubDate>
+      <description>注意分离式道路 &lt;img src=&quot;https://jiakao web.image.mucang.cn/jiakao web/2019/12/30/14/4bfacc5a7099407eaf9508b00dafba3f.jpg&quot; alt=&quot;这个标志是何含义？&quot; style=&quot;zoom:50%;&quot; / 互通式立体交叉预告 &lt;img src=&quot;https://</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>科目一包过口诀</title>
+      <link>https://blog.weizhihub.cn/post/note-d7a17caa</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-d7a17caa</guid>
+      <pubDate>Tue, 31 Mar 2020 12:07:48 GMT</pubDate>
+      <description>科目一包过口诀 1. 答题中所有题一个原则—— 安全 ，因此怎么安全怎么做; 6. 车辆变换位置都要开转向灯， 唯一一个不开的就是环岛路 ; 7. 红色是禁令、黄色是警告、蓝色是指示， 三种颜色都没有是辅助 ; 9. 黄灯亮与黄灯闪烁只是一字之差， “闪烁”确保安全，“亮”不准通行，但越线的可通行 ; 10. 远光灯、近光灯的考题 只能使用近光灯 ，不准使用</description>
+      <category>&quot;生活与杂谈&quot;</category>
+    </item>
+    <item>
+      <title>2014年，伊利与荷兰瓦赫宁根大学合作开办欧洲研发中心</title>
+      <link>https://blog.weizhihub.cn/post/2014</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/2014</guid>
+      <pubDate>Sat, 28 Mar 2020 09:32:34 GMT</pubDate>
+      <description>领导人:潘刚;籍贯内蒙古 打造世界标杆，伊利焕新升级 精彩合作：2010上海世博会，2022冬奥会乳制品唯一合作伙伴，与迪士尼的跨界合作、强强携手 品牌产品：液态奶、奶粉、酸奶、冷饮、奶酪、健康饮品 事业部：总部、液态奶事业部、酸奶事业部、冷饮事业部、奶粉事业部、健康饮品事业部、奶酪事业部 伊利集团稳居全球乳业第一阵营，蝉联亚洲乳业第一，也是中国规模最大、产</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>Headhunter_1</title>
+      <link>https://blog.weizhihub.cn/post/headhunter_1</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/headhunter_1</guid>
+      <pubDate>Thu, 26 Mar 2020 16:16:06 GMT</pubDate>
+      <description>如何判断： 1. 猎头公司在相应行业的专业度。 2. 猎头公司合作的客户类型。 3. 猎头平台团队的稳定度。 4. 猎头平台对于客户开发的要求方面。让我忧虑的是我都没有相关行业经验和背景，要开发高端客户自然不太可能。根据这个情况，是不是我以后做的客户和职位也是比较低端的呢。 5. 平台对于团队的培养。猎头团队感觉比较像师徒的关系，所以Leader的专业度也很</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>自我定位</title>
+      <link>https://blog.weizhihub.cn/post/note-d20de68c</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-d20de68c</guid>
+      <pubDate>Thu, 26 Mar 2020 16:00:34 GMT</pubDate>
+      <description>我的优劣势： 1. 抗压强（会释放：K歌、篮球） 2. 敢于挑战（马拉松50+100km） 3. 有点好胜（虽然自己很菜，但我不会让自己落下） 4. 积极好学（跨考计算机） 5. 性格（不太Open） 猎头，是青春饭吗？人大概率无法从事一份工作到终身，当我从猎头下来后，我还能做什么？如果从人力跨行我有什么选择？ 做其他的营销，我可以实打实的随着年龄积累 我的</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>hexo命令</title>
+      <link>https://blog.weizhihub.cn/post/hexo</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/hexo</guid>
+      <pubDate>Tue, 24 Mar 2020 18:03:24 GMT</pubDate>
+      <description>dpkg l npm qa（查询所有）|grep （结果中查询）包名 dpkg P force all keystone 完全卸载 npm e nodeps yum remove 包 sudo apt get remove keystone 删除不被依赖的包 Ubuntu：dpkg CentOS：yum,npm 卸载 yum erame nginx y rp</description>
+      <category>&quot;前端&quot;</category>
+    </item>
+    <item>
+      <title>Word、PPT及PS的一些小技巧</title>
+      <link>https://blog.weizhihub.cn/post/word-ppt</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/word-ppt</guid>
+      <pubDate>Tue, 24 Mar 2020 17:53:08 GMT</pubDate>
+      <description>Word 1. 格式刷 2. 选择 选择对象 格式相似 3. 单击一次两次三次 4. Ctrl+home/end 首尾光标 5. Shift+home/end 行首行尾 6. Ctrl+Shift+home/end 文首文尾 7. Alt 矩形选择 8. 更改英文大小写 9. Shift+Space 切换全半角 10. 插入表格 布局：根据内容+根据窗口 设</description>
+      <category>&quot;产品与运营&quot;</category>
+    </item>
+    <item>
+      <title>猎头的建议</title>
+      <link>https://blog.weizhihub.cn/post/note-494cf1e6</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-494cf1e6</guid>
+      <pubDate>Tue, 24 Mar 2020 10:58:28 GMT</pubDate>
+      <description>一. 未必值得干一辈子，但值得干一阵子 猎头这个行业，基层顾问流动比较大，高级顾问基本稳定，而做到合伙人和高管则基本都不会离开这个行业。 猎头对很多顾问不是一个一辈子的职业，但是可以是一个职业生涯的重要组成部分。 猎头其实是一个非常锻炼人的行业，猎头需要有很强的销售能力，否则你根本无法将候选人卖给客户，也无法将客户卖给候选人；猎头还必须是一个信息筛选专家，从</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>Headhunter</title>
+      <link>https://blog.weizhihub.cn/post/headhunter</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/headhunter</guid>
+      <pubDate>Tue, 24 Mar 2020 10:52:13 GMT</pubDate>
+      <description>&lt;img src=&quot;https://bkimg.cdn.bcebos.com/pic/dbb44aed2e738bd4dab5223aa28b87d6277ff921?x bce process=image/watermark,g 7,image d2F0ZXIvYmFpa2U4MA==,xp 5,yp 5&quot; alt=&quot;img&quot; style=&quot;zoom:50</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>2019-2020中国大学排名100强完整榜单</title>
+      <link>https://blog.weizhihub.cn/post/2019-2020-100</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/2019-2020-100</guid>
+      <pubDate>Sun, 22 Mar 2020 05:11:38 GMT</pubDate>
+      <description>2019 2020中国大学排名100强完整榜单 评价指标体系包括：教育教学质量（占32.00%）、高层次人才（占13.00%）、优势学科专业（占9.00%）、高端科研成果（占21.00%）、科研项目（占5.00%）、科研基地（占5.00%）、办学层次（占5.00%）、社会声誉（占6.00%）和国际影响（占4.00%）等9大核心指标组成。 | 名次 | 学校名</description>
+      <category>&quot;生活与杂谈&quot;</category>
+    </item>
+    <item>
+      <title>CPU散片</title>
+      <link>https://blog.weizhihub.cn/post/cpu</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/cpu</guid>
+      <pubDate>Sat, 21 Mar 2020 11:03:51 GMT</pubDate>
+      <description>散片来源： 1. 小商家和OEM一起拼单从厂家拿货，OEM权重较高时（有话语权），厂家让步，出售散片；OEM权重比较低时，为防止追查，涂抹散片序列号等。 2. 区域代理商（或大型吞货商）货拿多了，跨区售卖，防止高价的经销商追查，进行涂抹散片。 厂家如何限制散片： 1. 散片为线性保修（经销售渠道保修），不支持个人送保，没有保修的必定为二手充散。 2. CPU</description>
+      <category>&quot;生活与杂谈&quot;</category>
+    </item>
+    <item>
+      <title>海尔</title>
+      <link>https://blog.weizhihub.cn/post/note-2eee3c52</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-2eee3c52</guid>
+      <pubDate>Thu, 19 Mar 2020 06:37:00 GMT</pubDate>
+      <description>职位描述： 1.参与市场客户关系日常交互、经营，负责或参与所辖区域的大客户进行谈判、签约等工作，达成市场目标； 2.洞察市场机会，分析行业发展趋势，制定市场策略，为各行业用户提供专业的空气综合解决方案，策划招投标项目方案； 3.负责或参与所辖区域的项目团队组建，客户团队合作策略制定，实现项目多方共赢； 职位要求： 1.2020届应届毕业生、公办本科及以上；大</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>顺丰</title>
+      <link>https://blog.weizhihub.cn/post/note-d84a1efc</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-d84a1efc</guid>
+      <pubDate>Mon, 16 Mar 2020 16:11:43 GMT</pubDate>
+      <description>长沙市,杭州市,重庆市,成都市,上海市,厦门市,南京市,广州市,深圳市,金华市, 经营管理储备干部（区域主管） 岗位简介：经营管理岗位，管理幅度15 50人左右（具体由区域属性确定），承担区域经营职责，是通往公司高级管理人员的关键人才池。 岗位职责： 1、负责所辖区域的业绩达成， 挖掘并解决客户需求，做好产品宣传和销售 ，持续提升公司市场占有率； 2、负责并</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>供应链</title>
+      <link>https://blog.weizhihub.cn/post/note-7a51e342</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-7a51e342</guid>
+      <pubDate>Mon, 16 Mar 2020 05:21:41 GMT</pubDate>
+      <description>分销商与批发商的区别 分销和批发是相对的。“分销商”，用来说有 服务终端意识 的行商。 分销商是专门倒手的二道贩子, 手里一般不押货 ,等了解到有需求,他才从厂家进货来卖， 批发商是不管有没有人买,先把货大批买来,再找人出去卖； 分销商有大量资金, 可以承受长期的占押 ,比如交货后两个月再付款， 批发商一般资金不是很多, 经不起资金占用 ,一般是现款现结； </description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>HRBP</title>
+      <link>https://blog.weizhihub.cn/post/hrbp</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/hrbp</guid>
+      <pubDate>Tue, 10 Mar 2020 07:30:19 GMT</pubDate>
+      <description>BOE HRBP 工作职责： 1. 企划： 负责执行并完善集团的人事制度与计划； 2. 招聘： 制定并实施招聘计划，开发及维护各项招聘渠道； 3. 培训： 制定集团的培训方案及计划，组织相关内部培训的开展和培训讲师队伍的建立； 4. 员工关系： 负责执行并完善员工入职、转正、异动、离职等相关政策及流程，管理人事信息并维护员工档案; 5. 薪酬福利： 负责员工</description>
+      <category>&quot;职场与成长&quot;</category>
+    </item>
+    <item>
+      <title>产品经理的爬坑心得：</title>
+      <link>https://blog.weizhihub.cn/post/note-8630733b</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-8630733b</guid>
+      <pubDate>Fri, 06 Mar 2020 14:42:58 GMT</pubDate>
+      <description>1.教训 只是简单地罗列了某些业务点和内容，没有深入去 分析方案具体的利弊和价值、可行性 之类的。 列出可选项，然后给大家分析利弊，让大家做选择，而不是帮你一起想点子 关于Axure和流程图 认清你自己，如果你觉得你哪里不足，那就在那里多花时间弥补起来，一定要多积极乐观点 作为产品，懂点技术是最好的，不懂技术的话，那就争取懂技术人员。 推荐你输出倒逼输入，试</description>
+      <category>&quot;产品与运营&quot;</category>
+    </item>
+    <item>
+      <title>Axure技能</title>
+      <link>https://blog.weizhihub.cn/post/axure</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/axure</guid>
+      <pubDate>Fri, 06 Mar 2020 13:44:13 GMT</pubDate>
+      <description>1、组件命名要有意义和规则，本地使用可以用中文命名，如果想要发布，建议用英文 2、养成完成一小步就保存一次的习惯，防止误操作 3、组件的隐藏、不透明度设置 常用快捷键 Ctrl+&apos;隐藏网格 Ctrl+SHIFT+&apos;对齐网格 Ctrl+.隐藏全局辅助线 Ctrl+,隐藏页面辅助线 Ctrl+SHIFT+，对齐辅助线 生成原型预览：F5 生成原型文件：F8 在原</description>
+      <category>&quot;产品与运营&quot;</category>
+    </item>
+    <item>
+      <title>写给三只松鼠的悄悄话</title>
+      <link>https://blog.weizhihub.cn/post/note-e41be25d</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-e41be25d</guid>
+      <pubDate>Thu, 05 Mar 2020 16:00:00 GMT</pubDate>
+      <description>三只松鼠 松鼠使命 1. 让天下主人爽起来 2. 以 数字化 推动食品产业进步，以 IP 化促进品牌多元发展 松鼠愿景 1. 活100年 2. 进入全球500强 3. 服务全球绝大多数的大众家庭 松鼠价值观 1. 超越主人预期 2. 真实 3. 奋斗为本 4. 创新 5. 只做第一 重要节点： 2012年 2月，“松鼠老爹”章燎原创立，总部位于安徽芜湖，并于</description>
+      <category>&quot;商业与管理&quot;</category>
+    </item>
+    <item>
+      <title>Linux 简介</title>
+      <link>https://blog.weizhihub.cn/post/linux</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/linux</guid>
+      <pubDate>Thu, 05 Mar 2020 12:15:03 GMT</pubDate>
+      <description>Linux 简介 一个基于 POSIX 和 UNIX 的多用户、多任务、支持多线程和多 CPU 的操作系统。 Linux 继承了 Unix 以网络为核心的设计思想，是一个性能稳定的多用户网络操作系统。 Linux 的发行版 Linux 的发行版说简单点就是将 Linux 内核与应用软件做一个打包。 Linux 应用领域 今天各种场合都有使用各种 Linux </description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>Linux下常用的3种软件安装方式</title>
+      <link>https://blog.weizhihub.cn/post/linux-3</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/linux-3</guid>
+      <pubDate>Thu, 05 Mar 2020 11:39:29 GMT</pubDate>
+      <description>Linux下常用的3种软件安装方式 一：Linux源码安装 1. 解压源码包文件 源码包通常会使用tar工具归档然后使用Gzip或bzip2进行压缩，后缀分别为tar.gz与tar.bz2，分别的解压方式： tar 对文件进行压缩或解压(tar [参数] [文件]) c 压缩文件 x 解压文件 t 查看压缩包内有哪些文件 z 用Gzip压缩或解压 j 用bz</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>Nginx安装与使用</title>
+      <link>https://blog.weizhihub.cn/post/nginx</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/nginx</guid>
+      <pubDate>Thu, 05 Mar 2020 10:38:34 GMT</pubDate>
+      <description>Nginx安装与使用 1.Nginx安装 我使用的环境是64位 Ubuntu 14.04。nginx依赖以下模块： l gzip模块需要 zlib 库 l rewrite模块需要 pcre 库 l ssl 功能需要openssl库 1.1.安装pcre \1. 获取pcre编译安装包，在http://www.pcre.org/上可以获取当前最新的版本 \2.</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>自助建站方式汇总</title>
+      <link>https://blog.weizhihub.cn/post/note-88f291dc</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-88f291dc</guid>
+      <pubDate>Wed, 04 Mar 2020 16:26:48 GMT</pubDate>
+      <description>| 网站类型 | 部署方式 | 说明 | | : | : | : | | WordPress | 云市场镜像搭建WordPress 使用ROS搭建WordPress手动搭建WordPress（CentOS 7）手动搭建WordPress（Windows） | WordPress是一款常用的搭建个人博客网站的软件。您可以使用WordPress架设自己的网站，也</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>阿里云ECS上搭建私人Git仓库</title>
+      <link>https://blog.weizhihub.cn/post/ecs-git</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/ecs-git</guid>
+      <pubDate>Wed, 04 Mar 2020 16:26:37 GMT</pubDate>
+      <description>阿里云ECS服务器部署 1. 思路 我们首先要在服务器端建立一个目录，用于存储这些HTML文件，我的是 /usr/DragonBaby308/hexo ，同时这个目录也要是Nginx配置文件中的网站根目录。 而我们要如何将这些文件发送到服务器呢？一个简单的方式就是通过git发送，所以我们需要在服务器搭建一个git仓库，我的是 /usr/DragonBaby3</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>安全组应用案例</title>
+      <link>https://blog.weizhihub.cn/post/note-d8b55112</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-d8b55112</guid>
+      <pubDate>Wed, 04 Mar 2020 10:55:34 GMT</pubDate>
+      <description>安全组应用案例 2019年12月6日 16:58:06 本文介绍了几个常见的安全组应用案例，同时包括专有网络VPC和经典网络的安全组设置说明。 应用案例概述 ECS实例主要通过配置安全组规则，允许或禁止安全组内的ECS实例对公网或私网的访问。创建安全组和添加安全组规则的详细操作，请参见创建安全组和添加安全组规则。以下列举了常见的安全组规则配置案例供您参考： </description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>使用SSH密钥对连接Linux实例</title>
+      <link>https://blog.weizhihub.cn/post/ssh-linux</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/ssh-linux</guid>
+      <pubDate>Wed, 04 Mar 2020 10:24:18 GMT</pubDate>
+      <description>前提条件 已创建密钥对并下载.pem私钥文件。 已创建实例。 已为实例绑定密钥对。 已为实例分配固定公网IP或EIP。 使实例进入运行中状态。 为实例所在的安全组添加安全组规则，放行对相应端口（例如SSH协议默认的22端口）的访问。 在Windows环境中使用密钥对 下面以PuTTYgen为例介绍如何将私钥文件格式从.pem转换为.ppk，并以PuTTY为例</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>创建添加规则加入安全组</title>
+      <link>https://blog.weizhihub.cn/post/note-c41de80a</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-c41de80a</guid>
+      <pubDate>Wed, 04 Mar 2020 09:57:22 GMT</pubDate>
+      <description>创建安全组 前提条件 如果您要创建专有网络VPC类型安全组，请确认您已经有可用的专有网络VPC和虚拟交换机。 背景信息 每台ECS实例必须至少属于一个安全组。在您创建ECS实例时，如果您还未创建过安全组，阿里云会为您创建一个默认安全组。默认安全组中的默认规则仅设置针对ICMP协议、SSH 22端口、RDP 3389端口、HTTP 80端口和HTTPS 443</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>创建SSH密钥对</title>
+      <link>https://blog.weizhihub.cn/post/ssh</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/ssh</guid>
+      <pubDate>Wed, 04 Mar 2020 08:02:25 GMT</pubDate>
+      <description>创建密钥对后，请务必下载并妥善保管私钥。使用密钥对绑定ECS实例后，如果没有私钥，您将无法登录该ECS实例。您在一个地域最多可以拥有500个密钥对。 操作步骤 1. 登录ECS管理控制台。 2. 在左侧导航栏，单击 网络与安全 密钥对 。 3. 在顶部状态栏左上角处，选择地域。 4. 单击 创建密钥对 。 5. 设置密钥对名称，并选择 自动新建密钥对 。 密</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>连接方式概述-Linux</title>
+      <link>https://blog.weizhihub.cn/post/linux-2</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/linux-2</guid>
+      <pubDate>Wed, 04 Mar 2020 07:32:29 GMT</pubDate>
+      <description>连接方式介绍 | 实例操作系统 | 本地设备操作系统 | 连接方式 | | : | : | : | | Linux | Windows | Workbench：通过Workbench远程连接Linux实例。VNC：通过VNC远程连接Linux实例。PuTTY等客户端工具:登录凭证为SSH密钥对，请参见本地为Windows环境。登录凭证为用户名密码，请参见本地</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>使用向导创建实例</title>
+      <link>https://blog.weizhihub.cn/post/note-12c44a20</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-12c44a20</guid>
+      <pubDate>Wed, 04 Mar 2020 06:17:40 GMT</pubDate>
+      <description>使用向导创建实例 前提条件 完成创建ECS实例的准备工作： 1. 阿里云提供一个默认的专有网络VPC，如果您不想使用默认专有网络VPC，可以在目标地域创建一个专有网络和交换机。 2. 阿里云提供一个默认的安全组，如果您不想使用默认安全组，可以在目标地域创建一个安全组。 如果您需要使用其它扩展功能，也需要完成相应的准备工作，例如： 如果创建Linux实例时要绑</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
+    <item>
+      <title>实例概述</title>
+      <link>https://blog.weizhihub.cn/post/note-89ffd03a</link>
+      <guid isPermaLink="true">https://blog.weizhihub.cn/post/note-89ffd03a</guid>
+      <pubDate>Wed, 04 Mar 2020 05:42:22 GMT</pubDate>
+      <description>实例规格 根据 业务场景 ，ECS实例可以分为多个 规格族 ，同一个规格族里，根据vCPU和内存的配置，可以分为多种不同的规格。某些软件或应用对实例规格的配置有要求，例如，运行Windows Server镜像要求实例规格不能低于512MiB内存。其中，一个vCPU表示一个线程，一个物理CPU上可以运行多个线程。 系统存储 镜像主要用于初始化系统盘，决定ECS</description>
+      <category>&quot;云服务器 ECS&quot;</category>
+    </item>
     <item>
       <title>ECS-ECS实例创建</title>
       <link>https://blog.weizhihub.cn/post/2287084e</link>
