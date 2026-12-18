@@ -23,6 +23,7 @@ import {
   Save,
   Table,
   Trash2,
+  Upload,
 } from 'lucide-react';
 import { formatDate } from '../lib/blog';
 import { useBlog } from '../lib/blogStore';
@@ -39,6 +40,8 @@ import {
   sanitizeSlug,
   sanitizeTaxonomyList,
 } from '../lib/firebase';
+import type { ImportedNoteDraft } from '../lib/noteImporter';
+import { BatchImportPanel } from './BatchImportPanel';
 import { SpotlightCard } from './SpotlightCard';
 import { useToast } from './ToastProvider';
 
@@ -109,6 +112,9 @@ export function EditorView({ initialSlug, onNavigate }: EditorViewProps) {
       '## 概述\n\n在这里编写 Markdown 正文，支持代码高亮、Callout 提示框、表格与 GFM 语法。\n\n> [!TIP]\n> 使用上方工具栏可一键插入代码块、表格与提示块。\n\n```ts\nconsole.log("Hello Cyber Blog");\n```\n',
   );
   const [published, setPublished] = useState(existing?.published ?? true);
+  const [studioTab, setStudioTab] = useState<'write' | 'import' | 'bookmarks'>(() =>
+    initialSlug ? 'write' : 'import',
+  );
   const [activeTab, setActiveTab] = useState<'write' | 'preview'>('write');
   const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -119,6 +125,20 @@ export function EditorView({ initialSlug, onNavigate }: EditorViewProps) {
   );
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const handleLoadImportedDraft = (draft: ImportedNoteDraft) => {
+    setSlug(draft.slug);
+    setTitle(draft.title);
+    setCategoriesText(draft.categories.join(', '));
+    setTagsText(draft.tags.join(', '));
+    setCoverImage('');
+    setContent(draft.content);
+    setPublished(draft.published);
+    setStatusMessage(null);
+    setErrorMessage(null);
+    setStudioTab('write');
+    showToast(`已将「${draft.title}」载入写作编辑器`, 'success');
+  };
 
   useEffect(() => {
     if (!initialSlug) return;
@@ -351,9 +371,69 @@ export function EditorView({ initialSlug, onNavigate }: EditorViewProps) {
         </div>
       </header>
 
-      {/* Synced Reading Bookmarks Section (Available for all users) */}
+      {/* Studio Workspace Tabs */}
+      <div
+        role="tablist"
+        aria-label="创作台功能切换"
+        className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-300/80 pb-3 dark:border-[#1B2742]"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioTab === 'import'}
+          onClick={() => setStudioTab('import')}
+          className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            studioTab === 'import'
+              ? 'bg-[#090D16] text-white dark:bg-[#00F0FF] dark:text-[#05070D]'
+              : 'border border-slate-300/80 bg-white text-slate-700 hover:border-[#007C91] hover:text-[#007C91] dark:border-[#1F3254] dark:bg-[#0B101E] dark:text-slate-300 dark:hover:border-[#00F0FF] dark:hover:text-[#00F0FF]'
+          }`}
+        >
+          <Upload className="h-3.5 w-3.5" />
+          <span>批量导入（语雀 / 幕布 / 有道）</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioTab === 'write'}
+          onClick={() => setStudioTab('write')}
+          className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            studioTab === 'write'
+              ? 'bg-[#090D16] text-white dark:bg-[#00F0FF] dark:text-[#05070D]'
+              : 'border border-slate-300/80 bg-white text-slate-700 hover:border-[#007C91] hover:text-[#007C91] dark:border-[#1F3254] dark:bg-[#0B101E] dark:text-slate-300 dark:hover:border-[#00F0FF] dark:hover:text-[#00F0FF]'
+          }`}
+        >
+          <FileEdit className="h-3.5 w-3.5" />
+          <span>Markdown 写作</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioTab === 'bookmarks'}
+          onClick={() => setStudioTab('bookmarks')}
+          className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            studioTab === 'bookmarks'
+              ? 'bg-[#090D16] text-white dark:bg-[#00F0FF] dark:text-[#05070D]'
+              : 'border border-slate-300/80 bg-white text-slate-700 hover:border-[#007C91] hover:text-[#007C91] dark:border-[#1F3254] dark:bg-[#0B101E] dark:text-slate-300 dark:hover:border-[#00F0FF] dark:hover:text-[#00F0FF]'
+          }`}
+        >
+          <Bookmark className="h-3.5 w-3.5" />
+          <span>阅读书签（{bookmarks.length}）</span>
+        </button>
+      </div>
+
+      {/* Tab 1: Batch Import Center */}
+      {studioTab === 'import' && (
+        <BatchImportPanel
+          onLoadIntoEditor={isAdmin ? handleLoadImportedDraft : undefined}
+        />
+      )}
+
+      {/* Tab 2: Synced Reading Bookmarks Section (Available for all users) */}
+      {studioTab === 'bookmarks' && (
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-lg font-bold text-slate-950 dark:text-slate-50">
             我的阅读书签（{bookmarks.length}）
           </h2>
@@ -400,10 +480,11 @@ export function EditorView({ initialSlug, onNavigate }: EditorViewProps) {
           </div>
         )}
       </section>
+      )}
 
-      {/* Online Markdown Studio (Admin Only) */}
-      {isAdmin ? (
-        <section className="space-y-6 border-t border-slate-300/80 pt-8 dark:border-[#1B2742]">
+      {/* Tab 3: Online Markdown Studio (Admin Only) */}
+      {studioTab === 'write' && (isAdmin ? (
+        <section className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <h2 className="font-display text-xl font-bold text-slate-950 dark:text-[#00F0FF]">
@@ -759,10 +840,10 @@ export function EditorView({ initialSlug, onNavigate }: EditorViewProps) {
             在线发文权限说明
           </h2>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            为了保障博客内容安全，在线新建与编辑文章仅限博主管理员账号（{user ? '当前为普通读者账号' : '请先点击右上角登录'}）。普通读者登录 Google 后可以在任意文章页点赞、发表评论并跨设备同步断点续读书签。
+            为了保障博客内容安全，在线新建与编辑文章仅限博主管理员账号（{user ? '当前为普通读者账号' : '请先点击右上角登录'}）。你也可以直接切换到「批量导入」标签页体验文件转换并导出标准 Markdown。
           </p>
         </SpotlightCard>
-      )}
+      ))}
     </div>
   );
 }

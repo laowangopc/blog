@@ -8,10 +8,11 @@
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "tsc --noEmit && vite build",
     "start": "vite preview --host 0.0.0.0 --port 3000",
-    "lint": "tsc --noEmit && tsx --test src/lib/blog.test.ts",
-    "test": "tsx --test src/lib/blog.test.ts",
+    "lint": "tsc --noEmit && tsx --test src/lib/blog.test.ts src/lib/noteImporter.test.ts",
+    "test": "tsx --test src/lib/blog.test.ts src/lib/noteImporter.test.ts",
     "recover": "node scripts/recover-posts.mjs",
-    "feeds": "node scripts/generate-feeds.mjs"
+    "feeds": "node scripts/generate-feeds.mjs",
+    "import-notes": "tsx scripts/import-notes.mjs"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
